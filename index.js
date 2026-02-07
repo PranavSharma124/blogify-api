@@ -1,9 +1,12 @@
+const app = require('express')();
 const express = require('express');
-const app = express();
+const cors = require('cors');
+const router = require('./routes/server.routes');
 
-app.get('/home', (req, res) => {
-    res.send("Hello, this is our first backend server!");
-});
+app.use(express.json());
+app.use(cors());
+
+app.get('/', router);
 
 app.listen(3000,()=>{
     console.log(`Server is running on PORT= ${3000}`);
